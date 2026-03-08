@@ -1,0 +1,36 @@
+ALGORITHME AnalysePhrase
+
+VAR
+    c : CARACTERE
+    longueur, mots, voyelles : ENTIER
+
+DEBUT
+
+    longueur := 0
+    mots := 1
+    voyelles := 0
+
+    LIRE(c)
+
+    TANTQUE c <> '.' FAIRE
+
+        longueur := longueur + 1
+
+        SI c = ' ' ALORS
+            mots := mots + 1
+        FINSI
+
+        SI c='a' OU c='e' OU c='i' OU c='o' OU c='u' OU c='y'
+        OU c='A' OU c='E' OU c='I' OU c='O' OU c='U' OU c='Y' ALORS
+            voyelles := voyelles + 1
+        FINSI
+
+        LIRE(c)
+
+    FINTANTQUE
+
+    ECRIRE(longueur)
+    ECRIRE(mots)
+    ECRIRE(voyelles)
+
+FIN
